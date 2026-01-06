@@ -1,0 +1,80 @@
+Build a high-end, modern, production-ready website for a software & AI company named "ournextai".
+
+Company Overview:
+ournextai provides:
+- Academic & industrial software projects
+- Business websites and web applications
+- Frontend, backend & full-stack development
+- Database design & data management
+- CMS (custom & headless CMS)
+- AI products and automation tools
+- Data analysis & Excel-based solutions
+- Cloud computing & deployment
+- Web and Android app development
+- Research papers & technical documentation
+
+Design Requirements:
+- Premium, futuristic, AI-inspired UI
+- Dark theme with subtle neon accents (blue/purple)
+- Clean typography (modern sans-serif)
+- Smooth scroll, hover effects, and micro-animations
+- Responsive design (desktop, tablet, mobile)
+- Professional startup look (not student-style)
+
+Tech Stack:
+- React + Vite
+- Tailwind CSS
+- Framer Motion for animations
+- Lucide or Hero Icons
+- Modular component-based structure
+
+Pages / Sections:
+1. Hero Section
+   - Bold headline (e.g., "From Ideas to Intelligent Systems")
+   - Short company intro
+   - CTA buttons: "Get Started" and "Contact Us"
+
+2. Services Section (cards/grid layout)
+   - Web Development (Frontend, Backend, Full Stack)
+   - AI Products & Automation
+   - CMS & Content Platforms
+   - Data Analysis & Excel Solutions
+   - Database & Data Management
+   - Cloud Computing & Deployment
+   - Academic & Industrial Projects
+
+3. Why Choose Us
+   - Industry-grade quality
+   - AI-first approach
+   - Scalable solutions
+   - End-to-end support
+
+4. Process / Workflow
+   - Idea → Design → Development → Deployment → Support
+
+5. Tech Stack Section
+   - Logos or icons for React, Python, Node, Cloud, Databases, AI
+
+6. Contact Section
+   - Contact form (name, email, message)
+   - CTA button with validation
+
+7. Footer
+   - Company name
+   - Services links
+   - Social icons
+   - Copyright
+
+Code Requirements:
+- Clean, readable, commented code
+- Reusable components
+- Tailwind utility-first styling
+- Accessible HTML (aria labels)
+- Optimized performance
+- No build or runtime errors
+
+Deliverables:
+- Complete project structure
+- Ready-to-run code
+- Clear instructions to run locally (npm install, npm run dev)
+- Professional default content (no lorem ipsum)
