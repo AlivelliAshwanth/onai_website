@@ -24,8 +24,8 @@ const NODE_COUNT = 70;
 const CONNECTION_DIST = 160;
 const MOUSE_REPEL_DIST = 140;
 const MOUSE_REPEL_FORCE = 0.8;
-const BASE_SPEED = 3.5;   // minimum speed per node
-const MAX_SPEED = 6.0;    // cap so they don't fly away
+const BASE_SPEED = 0.6;   // minimum speed per node
+const MAX_SPEED = 1.2;    // cap so they don't fly away
 
 export function NeuralBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
