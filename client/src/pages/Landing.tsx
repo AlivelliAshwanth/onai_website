@@ -30,7 +30,22 @@ import {
 } from "react-icons/fa";
 import { SiPostgresql, SiTailwindcss, SiTypescript, SiOpenai, SiVercel } from "react-icons/si";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
+
+const PARTICLES = [
+  { x: "12%", y: "20%", size: 3, delay: 0,    dur: 6  },
+  { x: "25%", y: "75%", size: 2, delay: 1.2,  dur: 8  },
+  { x: "38%", y: "45%", size: 4, delay: 2.5,  dur: 7  },
+  { x: "55%", y: "18%", size: 2, delay: 0.8,  dur: 9  },
+  { x: "68%", y: "65%", size: 3, delay: 3,    dur: 6.5},
+  { x: "80%", y: "30%", size: 2, delay: 1.5,  dur: 8  },
+  { x: "88%", y: "80%", size: 4, delay: 0.3,  dur: 7.5},
+  { x: "5%",  y: "55%", size: 2, delay: 2,    dur: 9  },
+  { x: "45%", y: "88%", size: 3, delay: 1,    dur: 6  },
+  { x: "72%", y: "12%", size: 2, delay: 3.5,  dur: 7  },
+  { x: "18%", y: "40%", size: 3, delay: 0.6,  dur: 8.5},
+  { x: "92%", y: "50%", size: 2, delay: 2.8,  dur: 6  },
+];
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -182,6 +197,22 @@ const faqs = [
 
 export default function Landing() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const [mouse, setMouse] = useState({ x: 50, y: 50 });
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    const onMove = (e: MouseEvent) => {
+      const rect = hero.getBoundingClientRect();
+      setMouse({
+        x: ((e.clientX - rect.left) / rect.width) * 100,
+        y: ((e.clientY - rect.top) / rect.height) * 100,
+      });
+    };
+    hero.addEventListener("mousemove", onMove);
+    return () => hero.removeEventListener("mousemove", onMove);
+  }, []);
 
   const scrollToContact = () => {
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
@@ -192,10 +223,54 @@ export default function Landing() {
       <Navbar />
 
       {/* ─── Hero ─── */}
-      <section className="relative min-h-screen flex items-center justify-center pt-20 px-4">
-        <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
-        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-primary/12 rounded-full blur-[140px] pointer-events-none animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-accent/8 rounded-full blur-[128px] pointer-events-none" />
+      <section
+        ref={heroRef}
+        className="relative min-h-screen flex items-center justify-center pt-20 px-4 overflow-hidden"
+      >
+        {/* Aurora blobs */}
+        <div className="aurora-blob-1 absolute -top-32 -left-32 w-[700px] h-[700px] bg-blue-400/20 rounded-full blur-[100px] pointer-events-none" />
+        <div className="aurora-blob-2 absolute top-1/2 -right-40 w-[600px] h-[600px] bg-indigo-400/15 rounded-full blur-[110px] pointer-events-none" />
+        <div className="aurora-blob-3 absolute -bottom-20 left-1/3 w-[500px] h-[500px] bg-pink-300/12 rounded-full blur-[90px] pointer-events-none" />
+
+        {/* Mouse-tracking spotlight */}
+        <div
+          className="absolute inset-0 pointer-events-none transition-opacity duration-300"
+          style={{
+            background: `radial-gradient(600px circle at ${mouse.x}% ${mouse.y}%, rgba(59,130,246,0.10), transparent 70%)`,
+          }}
+        />
+
+        {/* Grid pattern */}
+        <div className="absolute inset-0 bg-grid-pattern opacity-50 pointer-events-none" />
+
+        {/* Floating particles */}
+        {PARTICLES.map((p, i) => (
+          <div
+            key={i}
+            className="absolute rounded-full pointer-events-none"
+            style={{
+              left: p.x,
+              top: p.y,
+              width: p.size,
+              height: p.size,
+              background: i % 3 === 0
+                ? "rgba(59,130,246,0.6)"
+                : i % 3 === 1
+                ? "rgba(99,102,241,0.5)"
+                : "rgba(236,72,153,0.4)",
+              boxShadow: `0 0 ${p.size * 3}px ${p.size}px ${i % 3 === 0 ? "rgba(59,130,246,0.3)" : i % 3 === 1 ? "rgba(99,102,241,0.3)" : "rgba(236,72,153,0.25)"}`,
+              animation: `float-particle ${p.dur}s ease-in-out ${p.delay}s infinite`,
+            }}
+          />
+        ))}
+
+        {/* Rotating ring decoration */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] pointer-events-none opacity-[0.04]">
+          <div className="w-full h-full rounded-full border-2 border-blue-600" style={{ animation: "spin-slow 40s linear infinite" }} />
+        </div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] pointer-events-none opacity-[0.06]">
+          <div className="w-full h-full rounded-full border border-indigo-500" style={{ animation: "spin-slow 25s linear infinite reverse" }} />
+        </div>
 
         <div className="container max-w-5xl mx-auto relative z-10 text-center">
           <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="space-y-8">

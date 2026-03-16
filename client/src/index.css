@@ -75,6 +75,39 @@
   }
 }
 
+/* ── Aurora background animations ── */
+@keyframes aurora-1 {
+  0%   { transform: translate(0%, 0%) scale(1); }
+  33%  { transform: translate(8%, -12%) scale(1.15); }
+  66%  { transform: translate(-6%, 8%) scale(0.92); }
+  100% { transform: translate(0%, 0%) scale(1); }
+}
+@keyframes aurora-2 {
+  0%   { transform: translate(0%, 0%) scale(1); }
+  33%  { transform: translate(-10%, 6%) scale(1.1); }
+  66%  { transform: translate(7%, -10%) scale(1.18); }
+  100% { transform: translate(0%, 0%) scale(1); }
+}
+@keyframes aurora-3 {
+  0%   { transform: translate(0%, 0%) scale(1.05); }
+  50%  { transform: translate(5%, 10%) scale(0.9); }
+  100% { transform: translate(0%, 0%) scale(1.05); }
+}
+@keyframes float-particle {
+  0%   { transform: translateY(0px) translateX(0px); opacity: 0.4; }
+  33%  { transform: translateY(-18px) translateX(8px); opacity: 0.8; }
+  66%  { transform: translateY(-8px) translateX(-6px); opacity: 0.5; }
+  100% { transform: translateY(0px) translateX(0px); opacity: 0.4; }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.aurora-blob-1 { animation: aurora-1 14s ease-in-out infinite; }
+.aurora-blob-2 { animation: aurora-2 18s ease-in-out infinite; }
+.aurora-blob-3 { animation: aurora-3 10s ease-in-out infinite; }
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
