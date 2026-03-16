@@ -5,38 +5,37 @@
 @tailwind utilities;
 
 :root {
-  /* Default to dark mode colors since that's the primary theme */
   --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  --background: 222 47% 11%;
-  --foreground: 210 40% 98%;
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
 
-  --card: 222 47% 11%;
-  --card-foreground: 210 40% 98%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
 
-  --popover: 222 47% 11%;
-  --popover-foreground: 210 40% 98%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
 
-  --primary: 330 81% 60%; /* Vibrant Pink */
-  --primary-foreground: 210 40% 98%;
+  --primary: 330 81% 55%; /* Vibrant Pink */
+  --primary-foreground: 0 0% 100%;
 
-  --secondary: 217 33% 17%;
-  --secondary-foreground: 210 40% 98%;
+  --secondary: 210 20% 96%;
+  --secondary-foreground: 222 47% 20%;
 
-  --muted: 217 33% 17%;
-  --muted-foreground: 215 20% 65%;
+  --muted: 210 20% 94%;
+  --muted-foreground: 215 16% 47%;
 
-  --accent: 210 100% 60%; /* Bright Blue */
-  --accent-foreground: 210 40% 98%;
+  --accent: 210 90% 55%; /* Bright Blue */
+  --accent-foreground: 0 0% 100%;
 
-  --destructive: 0 62.8% 30.6%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 45%;
+  --destructive-foreground: 0 0% 100%;
 
-  --border: 217 33% 20%;
-  --input: 217 33% 20%;
-  --ring: 330 81% 60%;
+  --border: 214 20% 88%;
+  --input: 214 20% 88%;
+  --ring: 330 81% 55%;
 
   --radius: 0.75rem;
 }
@@ -46,7 +45,7 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    @apply bg-background text-foreground font-body antialiased selection:bg-primary/20 selection:text-primary;
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -56,23 +55,23 @@
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-white to-accent;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
   }
   
   .bg-grid-pattern {
     background-size: 40px 40px;
     background-image: 
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
     mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%);
   }
 
   .glow-primary {
-    box-shadow: 0 0 100px -20px rgba(236, 72, 153, 0.25);
+    box-shadow: 0 0 100px -20px rgba(236, 72, 153, 0.20);
   }
 
   .glass-card {
-    @apply bg-secondary/30 backdrop-blur-md border border-white/5 shadow-xl;
+    @apply bg-white/80 backdrop-blur-md border border-gray-100 shadow-sm;
   }
 }
 
@@ -86,7 +85,7 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--secondary));
+  background: hsl(var(--border));
   border-radius: 4px;
 }
 

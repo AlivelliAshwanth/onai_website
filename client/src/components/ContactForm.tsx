@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { api } from "@shared/routes";
 import { useSubmitContact } from "@/hooks/use-contact";
 import {
   Form,
@@ -16,8 +15,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Loader2, Send } from "lucide-react";
 
-// Assuming shared schema import might fail in pure frontend generation without correct setup,
-// we'll redefine the schema here for safety to ensure it compiles, while keeping types aligned.
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email"),
@@ -47,11 +44,11 @@ export function ContactForm() {
   }
 
   return (
-    <div className="glass-card p-8 rounded-2xl relative overflow-hidden group">
-      {/* Decorative gradient blob */}
-      <div className="absolute -top-20 -right-20 w-40 h-40 bg-primary/20 rounded-full blur-3xl group-hover:bg-primary/30 transition-all duration-500" />
+    <div className="bg-white border border-gray-100 shadow-md p-8 rounded-2xl relative overflow-hidden group">
+      <div className="absolute -top-20 -right-20 w-40 h-40 bg-primary/10 rounded-full blur-3xl group-hover:bg-primary/15 transition-all duration-500" />
+      <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-accent/10 rounded-full blur-3xl" />
       
-      <h3 className="text-2xl font-display font-bold mb-6 text-white relative z-10">
+      <h3 className="text-2xl font-display font-bold mb-6 text-foreground relative z-10">
         Send us a message
       </h3>
 
@@ -62,12 +59,12 @@ export function ContactForm() {
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-muted-foreground">Name</FormLabel>
+                <FormLabel className="text-foreground font-medium">Name</FormLabel>
                 <FormControl>
                   <Input
                     placeholder="John Doe"
                     {...field}
-                    className="bg-background/50 border-white/10 focus:border-primary/50 transition-colors h-12"
+                    className="bg-gray-50 border-gray-200 focus:border-primary/50 transition-colors h-12"
                   />
                 </FormControl>
                 <FormMessage />
@@ -80,12 +77,12 @@ export function ContactForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-muted-foreground">Email</FormLabel>
+                <FormLabel className="text-foreground font-medium">Email</FormLabel>
                 <FormControl>
                   <Input
                     placeholder="john@example.com"
                     {...field}
-                    className="bg-background/50 border-white/10 focus:border-primary/50 transition-colors h-12"
+                    className="bg-gray-50 border-gray-200 focus:border-primary/50 transition-colors h-12"
                   />
                 </FormControl>
                 <FormMessage />
@@ -98,11 +95,11 @@ export function ContactForm() {
             name="message"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-muted-foreground">Message</FormLabel>
+                <FormLabel className="text-foreground font-medium">Message</FormLabel>
                 <FormControl>
                   <Textarea
                     placeholder="Tell us about your project..."
-                    className="min-h-[120px] bg-background/50 border-white/10 focus:border-primary/50 transition-colors resize-none"
+                    className="min-h-[120px] bg-gray-50 border-gray-200 focus:border-primary/50 transition-colors resize-none"
                     {...field}
                   />
                 </FormControl>
@@ -114,7 +111,7 @@ export function ContactForm() {
           <Button
             type="submit"
             disabled={isPending}
-            className="w-full h-12 bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity font-semibold text-background"
+            className="w-full h-12 bg-gradient-to-r from-primary to-accent hover:opacity-90 transition-opacity font-semibold text-white"
           >
             {isPending ? (
               <>

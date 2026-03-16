@@ -35,7 +35,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || mobileMenuOpen
-          ? "bg-background/80 backdrop-blur-lg border-b border-white/5 py-4"
+          ? "bg-white/90 backdrop-blur-lg border-b border-gray-100 shadow-sm py-4"
           : "bg-transparent py-6"
       }`}
     >
@@ -45,7 +45,7 @@ export function Navbar() {
             <Cpu className="w-6 h-6 text-primary" />
             <div className="absolute inset-0 bg-primary/20 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
-          <span className="text-xl font-bold font-display tracking-tight text-white">
+          <span className="text-xl font-bold font-display tracking-tight text-foreground">
             ournext<span className="text-primary">ai</span>
           </span>
         </Link>
@@ -56,14 +56,14 @@ export function Navbar() {
             <button
               key={link.name}
               onClick={() => scrollToSection(link.href)}
-              className="text-sm font-medium text-muted-foreground hover:text-white transition-colors"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
               {link.name}
             </button>
           ))}
           <Button
             onClick={() => scrollToSection("#contact")}
-            className="bg-primary hover:bg-primary/90 text-white rounded-full px-6 shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all hover:-translate-y-0.5"
+            className="bg-primary hover:bg-primary/90 text-white rounded-full px-6 shadow-md shadow-primary/20 hover:shadow-primary/30 transition-all hover:-translate-y-0.5"
           >
             Get Started
           </Button>
@@ -71,7 +71,7 @@ export function Navbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-white p-2"
+          className="md:hidden text-foreground p-2"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
         >
           {mobileMenuOpen ? <X /> : <Menu />}
@@ -85,14 +85,14 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background border-b border-white/5 overflow-hidden"
+            className="md:hidden bg-white border-b border-gray-100 overflow-hidden"
           >
             <div className="container px-4 py-8 flex flex-col gap-4">
               {navLinks.map((link) => (
                 <button
                   key={link.name}
                   onClick={() => scrollToSection(link.href)}
-                  className="text-lg font-medium text-left text-muted-foreground hover:text-white py-2"
+                  className="text-lg font-medium text-left text-muted-foreground hover:text-foreground py-2"
                 >
                   {link.name}
                 </button>
