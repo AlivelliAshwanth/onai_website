@@ -22,8 +22,10 @@ const COLORS: [number, number, number][] = [
 
 const NODE_COUNT = 70;
 const CONNECTION_DIST = 160;
-const MOUSE_REPEL_DIST = 120;
-const MOUSE_REPEL_FORCE = 0.4;
+const MOUSE_REPEL_DIST = 140;
+const MOUSE_REPEL_FORCE = 0.8;
+const BASE_SPEED = 1.5;   // minimum speed per node
+const MAX_SPEED = 3.0;    // cap so they don't fly away
 
 export function NeuralBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -42,17 +44,26 @@ export function NeuralBackground() {
       canvas.height = canvas.offsetHeight;
     };
 
+    const randomVelocity = () => {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = BASE_SPEED + Math.random() * (MAX_SPEED - BASE_SPEED);
+      return { vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed };
+    };
+
     const init = () => {
-      nodes = Array.from({ length: NODE_COUNT }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5,
-        radius: Math.random() * 2.5 + 1,
-        pulsePhase: Math.random() * Math.PI * 2,
-        pulseSpeed: Math.random() * 0.03 + 0.01,
-        color: COLORS[Math.floor(Math.random() * COLORS.length)],
-      }));
+      nodes = Array.from({ length: NODE_COUNT }, () => {
+        const { vx, vy } = randomVelocity();
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx,
+          vy,
+          radius: Math.random() * 2.5 + 1.5,
+          pulsePhase: Math.random() * Math.PI * 2,
+          pulseSpeed: Math.random() * 0.04 + 0.02,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        };
+      });
     };
 
     const draw = () => {
@@ -73,9 +84,24 @@ export function NeuralBackground() {
           node.vy += (dy / dist) * force;
         }
 
-        // Dampen velocity
-        node.vx *= 0.98;
-        node.vy *= 0.98;
+        // Very light damping — keeps momentum alive
+        node.vx *= 0.995;
+        node.vy *= 0.995;
+
+        // Enforce minimum speed so nodes never stall
+        const speed = Math.sqrt(node.vx * node.vx + node.vy * node.vy);
+        if (speed < BASE_SPEED) {
+          const scale = BASE_SPEED / (speed || 1);
+          node.vx *= scale;
+          node.vy *= scale;
+        }
+
+        // Cap max speed
+        if (speed > MAX_SPEED) {
+          const scale = MAX_SPEED / speed;
+          node.vx *= scale;
+          node.vy *= scale;
+        }
 
         node.x += node.vx;
         node.y += node.vy;
