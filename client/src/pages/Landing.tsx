@@ -149,7 +149,7 @@ export default function Landing() {
                 desc: "Intelligent features powered by LLMs and machine learning models." 
               },
               { 
-                icon: <Layers className="w-8 h-8 text-purple-400" />, 
+                icon: <Layers className="w-8 h-8 text-pink-400" />, 
                 title: "CMS Solutions", 
                 desc: "Custom content management systems for complete control." 
               },
@@ -249,7 +249,7 @@ export default function Landing() {
                   transition={{ delay: 0.4 }}
                   className="bg-card p-6 rounded-2xl border border-white/5 translate-y-8"
                 >
-                  <div className="text-4xl font-bold text-purple-400 mb-2">24/7</div>
+                  <div className="text-4xl font-bold text-pink-400 mb-2">24/7</div>
                   <div className="text-sm text-muted-foreground">Support System</div>
                 </motion.div>
                 <motion.div 

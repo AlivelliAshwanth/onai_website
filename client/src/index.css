@@ -19,7 +19,7 @@
   --popover: 222 47% 11%;
   --popover-foreground: 210 40% 98%;
 
-  --primary: 252 100% 68%; /* A vibrant purple/blue */
+  --primary: 330 81% 60%; /* Vibrant Pink */
   --primary-foreground: 210 40% 98%;
 
   --secondary: 217 33% 17%;
@@ -28,15 +28,15 @@
   --muted: 217 33% 17%;
   --muted-foreground: 215 20% 65%;
 
-  --accent: 190 100% 50%; /* Cyan accent */
-  --accent-foreground: 222 47% 11%;
+  --accent: 210 100% 60%; /* Bright Blue */
+  --accent-foreground: 210 40% 98%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
 
   --border: 217 33% 20%;
   --input: 217 33% 20%;
-  --ring: 252 100% 68%;
+  --ring: 330 81% 60%;
 
   --radius: 0.75rem;
 }
@@ -56,7 +56,7 @@
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-purple-400 to-accent;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-white to-accent;
   }
   
   .bg-grid-pattern {
@@ -67,8 +67,8 @@
     mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%);
   }
 
-  .glow-purple {
-    box-shadow: 0 0 100px -20px rgba(124, 58, 237, 0.25);
+  .glow-primary {
+    box-shadow: 0 0 100px -20px rgba(236, 72, 153, 0.25);
   }
 
   .glass-card {
