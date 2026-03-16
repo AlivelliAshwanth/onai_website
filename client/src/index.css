@@ -18,7 +18,7 @@
   --popover: 0 0% 100%;
   --popover-foreground: 222 47% 11%;
 
-  --primary: 330 81% 55%; /* Vibrant Pink */
+  --primary: 213 94% 52%; /* Dominant Blue */
   --primary-foreground: 0 0% 100%;
 
   --secondary: 210 20% 96%;
@@ -27,7 +27,7 @@
   --muted: 210 20% 94%;
   --muted-foreground: 215 16% 47%;
 
-  --accent: 210 90% 55%; /* Bright Blue */
+  --accent: 330 75% 58%; /* Pink accent (secondary role) */
   --accent-foreground: 0 0% 100%;
 
   --destructive: 0 62.8% 45%;
@@ -35,7 +35,7 @@
 
   --border: 214 20% 88%;
   --input: 214 20% 88%;
-  --ring: 330 81% 55%;
+  --ring: 213 94% 52%;
 
   --radius: 0.75rem;
 }
@@ -67,7 +67,7 @@
   }
 
   .glow-primary {
-    box-shadow: 0 0 100px -20px rgba(236, 72, 153, 0.20);
+    box-shadow: 0 0 100px -20px rgba(37, 99, 235, 0.20);
   }
 
   .glass-card {

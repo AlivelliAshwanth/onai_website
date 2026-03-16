@@ -49,8 +49,8 @@ export default function Landing() {
       <section className="relative min-h-screen flex items-center justify-center pt-20 px-4">
         <div className="absolute inset-0 bg-grid-pattern opacity-60 pointer-events-none" />
         {/* Soft color blobs */}
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[128px] pointer-events-none animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[128px] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-primary/15 rounded-full blur-[128px] pointer-events-none animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-accent/8 rounded-full blur-[128px] pointer-events-none" />
 
         <div className="container max-w-5xl mx-auto relative z-10 text-center">
           <motion.div
@@ -131,19 +131,19 @@ export default function Landing() {
                 icon: <Code2 className="w-8 h-8 text-primary" />, 
                 title: "Web Development", 
                 desc: "Modern, responsive web applications built with React and Next.js.",
-                bg: "bg-pink-50"
-              },
-              { 
-                icon: <BrainCircuit className="w-8 h-8 text-accent" />, 
-                title: "AI Products", 
-                desc: "Intelligent features powered by LLMs and machine learning models.",
                 bg: "bg-blue-50"
               },
               { 
-                icon: <Layers className="w-8 h-8 text-pink-400" />, 
+                icon: <BrainCircuit className="w-8 h-8 text-primary" />, 
+                title: "AI Products", 
+                desc: "Intelligent features powered by LLMs and machine learning models.",
+                bg: "bg-indigo-50"
+              },
+              { 
+                icon: <Layers className="w-8 h-8 text-accent" />, 
                 title: "CMS Solutions", 
                 desc: "Custom content management systems for complete control.",
-                bg: "bg-rose-50"
+                bg: "bg-pink-50"
               },
               { 
                 icon: <LineChart className="w-8 h-8 text-sky-500" />, 
@@ -152,13 +152,13 @@ export default function Landing() {
                 bg: "bg-sky-50"
               },
               { 
-                icon: <Database className="w-8 h-8 text-blue-500" />, 
+                icon: <Database className="w-8 h-8 text-blue-600" />, 
                 title: "Database Management", 
                 desc: "Optimized schema design and management for high-performance data.",
                 bg: "bg-blue-50"
               },
               { 
-                icon: <Cloud className="w-8 h-8 text-indigo-400" />, 
+                icon: <Cloud className="w-8 h-8 text-indigo-500" />, 
                 title: "Cloud Computing", 
                 desc: "Scalable infrastructure and deployment on AWS, Azure, or GCP.",
                 bg: "bg-indigo-50"
@@ -183,7 +183,7 @@ export default function Landing() {
       </section>
 
       {/* Why Choose Us */}
-      <section id="why-us" className="py-24 bg-gradient-to-br from-pink-50 via-white to-blue-50 border-y border-gray-100">
+      <section id="why-us" className="py-24 bg-gradient-to-br from-blue-50 via-white to-indigo-50 border-y border-gray-100">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div 
@@ -243,7 +243,7 @@ export default function Landing() {
                   transition={{ delay: 0.4 }}
                   className="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm translate-y-8"
                 >
-                  <div className="text-4xl font-bold text-pink-400 mb-2">24/7</div>
+                  <div className="text-4xl font-bold text-accent mb-2">24/7</div>
                   <div className="text-sm text-muted-foreground">Support System</div>
                 </motion.div>
                 <motion.div 
@@ -306,7 +306,7 @@ export default function Landing() {
       </section>
 
       {/* Tech Stack */}
-      <section id="tech" className="py-24 bg-gradient-to-br from-blue-50 via-white to-pink-50 border-y border-gray-100">
+      <section id="tech" className="py-24 bg-gradient-to-br from-indigo-50 via-blue-50 to-sky-50 border-y border-gray-100">
         <div className="container mx-auto px-4 md:px-6 text-center">
           <h2 className="text-2xl md:text-3xl font-display font-bold mb-12 text-muted-foreground">
             Powered by modern technologies
@@ -326,8 +326,8 @@ export default function Landing() {
 
       {/* Contact Section */}
       <section id="contact" className="py-24 md:py-32 relative overflow-hidden bg-white">
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-pink-50/60 to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-1/2 h-full bg-gradient-to-r from-blue-50/60 to-transparent pointer-events-none" />
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-blue-50/60 to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-1/2 h-full bg-gradient-to-r from-indigo-50/60 to-transparent pointer-events-none" />
         
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
