@@ -47,70 +47,82 @@ const staggerContainer = {
 
 const services = [
   {
-    icon: <Code2 className="w-6 h-6 text-blue-600" />,
-    iconBg: "bg-blue-100",
+    icon: <Code2 className="w-7 h-7 text-white" />,
+    iconGradient: "from-blue-500 to-blue-700",
     tag: "Core",
-    tagColor: "bg-blue-50 text-blue-600",
+    tagColor: "bg-blue-100 text-blue-700",
     title: "Web Development",
     desc: "Blazing-fast, responsive web apps built to convert visitors into customers.",
     features: ["React / Next.js", "TypeScript & Tailwind", "SEO-optimised builds", "Mobile-first design"],
-    gradient: "from-blue-500/10 to-indigo-500/5",
-    border: "hover:border-blue-200"
+    cardGradient: "from-blue-50/80 to-white",
+    accent: "border-blue-200",
+    glow: "shadow-blue-100",
+    numberColor: "text-blue-200",
   },
   {
-    icon: <BrainCircuit className="w-6 h-6 text-indigo-600" />,
-    iconBg: "bg-indigo-100",
+    icon: <BrainCircuit className="w-7 h-7 text-white" />,
+    iconGradient: "from-indigo-500 to-violet-600",
     tag: "AI",
-    tagColor: "bg-indigo-50 text-indigo-600",
+    tagColor: "bg-indigo-100 text-indigo-700",
     title: "AI Products",
     desc: "Custom AI features — chatbots, recommendation engines, and intelligent automation.",
     features: ["LLM integration (GPT-4, Claude)", "RAG pipelines", "Fine-tuning & training", "AI workflow automation"],
-    gradient: "from-indigo-500/10 to-blue-500/5",
-    border: "hover:border-indigo-200"
+    cardGradient: "from-indigo-50/80 to-white",
+    accent: "border-indigo-200",
+    glow: "shadow-indigo-100",
+    numberColor: "text-indigo-200",
   },
   {
-    icon: <Layers className="w-6 h-6 text-pink-500" />,
-    iconBg: "bg-pink-50",
+    icon: <Layers className="w-7 h-7 text-white" />,
+    iconGradient: "from-pink-500 to-rose-500",
     tag: "CMS",
-    tagColor: "bg-pink-50 text-pink-600",
+    tagColor: "bg-pink-100 text-pink-700",
     title: "CMS Solutions",
     desc: "Headless or traditional CMS platforms built for editors, not developers.",
     features: ["Sanity / Contentful / Custom", "Role-based access", "Media management", "API-first architecture"],
-    gradient: "from-pink-500/8 to-rose-500/5",
-    border: "hover:border-pink-200"
+    cardGradient: "from-pink-50/80 to-white",
+    accent: "border-pink-200",
+    glow: "shadow-pink-100",
+    numberColor: "text-pink-200",
   },
   {
-    icon: <LineChart className="w-6 h-6 text-sky-600" />,
-    iconBg: "bg-sky-100",
+    icon: <LineChart className="w-7 h-7 text-white" />,
+    iconGradient: "from-sky-500 to-cyan-600",
     tag: "Analytics",
-    tagColor: "bg-sky-50 text-sky-600",
+    tagColor: "bg-sky-100 text-sky-700",
     title: "Data & Analytics",
     desc: "Transform raw data into strategic dashboards and predictive insights.",
     features: ["Real-time dashboards", "Data pipeline setup", "Business intelligence", "Predictive modelling"],
-    gradient: "from-sky-500/10 to-blue-500/5",
-    border: "hover:border-sky-200"
+    cardGradient: "from-sky-50/80 to-white",
+    accent: "border-sky-200",
+    glow: "shadow-sky-100",
+    numberColor: "text-sky-200",
   },
   {
-    icon: <Database className="w-6 h-6 text-blue-700" />,
-    iconBg: "bg-blue-100",
+    icon: <Database className="w-7 h-7 text-white" />,
+    iconGradient: "from-blue-600 to-blue-800",
     tag: "Backend",
-    tagColor: "bg-blue-50 text-blue-700",
+    tagColor: "bg-blue-100 text-blue-800",
     title: "Database Engineering",
     desc: "Optimised schemas, migrations, and high-availability setups for scale.",
     features: ["PostgreSQL / MongoDB", "Query optimisation", "Backup & disaster recovery", "Multi-region replication"],
-    gradient: "from-blue-600/10 to-indigo-500/5",
-    border: "hover:border-blue-300"
+    cardGradient: "from-blue-50/60 to-white",
+    accent: "border-blue-300",
+    glow: "shadow-blue-100",
+    numberColor: "text-blue-200",
   },
   {
-    icon: <Cloud className="w-6 h-6 text-indigo-500" />,
-    iconBg: "bg-indigo-100",
+    icon: <Cloud className="w-7 h-7 text-white" />,
+    iconGradient: "from-indigo-400 to-blue-600",
     tag: "Cloud",
-    tagColor: "bg-indigo-50 text-indigo-600",
+    tagColor: "bg-indigo-100 text-indigo-700",
     title: "Cloud & DevOps",
     desc: "End-to-end cloud infrastructure, CI/CD pipelines, and container orchestration.",
     features: ["AWS / GCP / Azure", "Docker & Kubernetes", "CI/CD automation", "Cost optimisation"],
-    gradient: "from-indigo-500/10 to-sky-500/5",
-    border: "hover:border-indigo-200"
+    cardGradient: "from-indigo-50/60 to-white",
+    accent: "border-indigo-200",
+    glow: "shadow-indigo-100",
+    numberColor: "text-indigo-200",
   },
 ];
 
@@ -290,31 +302,42 @@ export default function Landing() {
               <motion.div
                 key={idx}
                 variants={fadeIn}
-                className={`relative bg-white border border-gray-100 rounded-2xl overflow-hidden ${s.border} hover:shadow-lg hover:shadow-blue-500/8 transition-all duration-300 group cursor-default flex flex-col`}
+                className={`relative bg-gradient-to-br ${s.cardGradient} border ${s.accent} rounded-3xl overflow-hidden hover:shadow-2xl ${s.glow} transition-all duration-500 group cursor-default flex flex-col hover:-translate-y-1`}
               >
-                {/* Top gradient bar */}
-                <div className={`h-1.5 w-full bg-gradient-to-r ${s.gradient} opacity-70 group-hover:opacity-100 transition-opacity`} />
+                {/* Large background number */}
+                <div className={`absolute top-4 right-5 text-8xl font-black ${s.numberColor} select-none pointer-events-none leading-none`}>
+                  {String(idx + 1).padStart(2, "0")}
+                </div>
 
-                <div className="p-7 flex flex-col flex-1">
-                  <div className="flex items-start justify-between mb-5">
-                    <div className={`p-3 ${s.iconBg} rounded-xl group-hover:scale-110 transition-transform duration-300`}>
+                <div className="p-7 flex flex-col flex-1 relative z-10">
+                  {/* Icon + tag row */}
+                  <div className="flex items-center justify-between mb-6">
+                    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${s.iconGradient} flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
                       {s.icon}
                     </div>
-                    <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${s.tagColor}`}>{s.tag}</span>
+                    <span className={`text-xs font-bold px-3 py-1 rounded-full ${s.tagColor} uppercase tracking-wider`}>{s.tag}</span>
                   </div>
 
-                  <h3 className="text-xl font-bold mb-2 text-foreground">{s.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed mb-5 text-sm">{s.desc}</p>
+                  <h3 className="text-xl font-bold mb-2.5 text-foreground">{s.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed mb-6 text-sm">{s.desc}</p>
 
-                  <ul className="mt-auto space-y-2">
+                  {/* Divider */}
+                  <div className={`h-px w-full bg-gradient-to-r ${s.iconGradient} opacity-20 mb-5`} />
+
+                  <ul className="mt-auto space-y-2.5">
                     {s.features.map((f, fi) => (
-                      <li key={fi} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                      <li key={fi} className="flex items-center gap-2.5 text-sm text-foreground/70">
+                        <div className={`w-5 h-5 rounded-full bg-gradient-to-br ${s.iconGradient} flex items-center justify-center shrink-0`}>
+                          <CheckCircle2 className="w-3 h-3 text-white" />
+                        </div>
                         {f}
                       </li>
                     ))}
                   </ul>
                 </div>
+
+                {/* Bottom hover reveal bar */}
+                <div className={`h-1 w-0 group-hover:w-full bg-gradient-to-r ${s.iconGradient} transition-all duration-500`} />
               </motion.div>
             ))}
           </motion.div>
