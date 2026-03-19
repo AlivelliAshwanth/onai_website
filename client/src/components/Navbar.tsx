@@ -42,7 +42,7 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center cursor-pointer">
-          <img src={logoSrc} alt="ournextai logo" className="h-10 w-auto object-contain" />
+          <img src={logoSrc} alt="ournextai logo" className="h-16 w-auto object-contain" />
         </Link>
 
         {/* Desktop Nav */}
