@@ -31,7 +31,7 @@ import {
 import { SiPostgresql, SiTailwindcss, SiTypescript, SiOpenai, SiVercel } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { NeuralBackground } from "@/components/NeuralBackground";
-import logoSrc from "@assets/1000151902_1773920758872.png";
+import logoSrc from "@assets/1000151902-removebg-preview_1773920921269.png";
 import { useState, useEffect, useRef } from "react";
 
 

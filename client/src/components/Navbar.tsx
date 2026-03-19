@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logoSrc from "@assets/1000151902_1773920758872.png";
+import logoSrc from "@assets/1000151902-removebg-preview_1773920921269.png";
 
 const navLinks = [
   { name: "Services", href: "#services" },
