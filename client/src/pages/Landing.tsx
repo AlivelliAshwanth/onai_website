@@ -31,6 +31,7 @@ import {
 import { SiPostgresql, SiTailwindcss, SiTypescript, SiOpenai, SiVercel } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { NeuralBackground } from "@/components/NeuralBackground";
+import logoSrc from "@assets/1000151902_1773920758872.png";
 import { useState, useEffect, useRef } from "react";
 
 
@@ -697,11 +698,8 @@ export default function Landing() {
       <footer className="py-10 border-t border-gray-100 bg-gray-50">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center">
-                <Cpu className="w-4 h-4 text-primary" />
-              </div>
-              <span className="font-display font-bold text-foreground">ournext<span className="text-primary">ai</span></span>
+            <div className="flex items-center">
+              <img src={logoSrc} alt="ournextai logo" className="h-8 w-auto object-contain" />
             </div>
             <div className="text-sm text-muted-foreground">© {new Date().getFullYear()} ournextai. All rights reserved.</div>
             <div className="flex gap-6">

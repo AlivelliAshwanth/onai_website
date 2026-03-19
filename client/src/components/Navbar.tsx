@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Cpu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoSrc from "@assets/1000151902_1773920758872.png";
 
 const navLinks = [
   { name: "Services", href: "#services" },
@@ -40,14 +41,8 @@ export function Navbar() {
       }`}
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 group cursor-pointer">
-          <div className="relative w-10 h-10 flex items-center justify-center bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-colors">
-            <Cpu className="w-6 h-6 text-primary" />
-            <div className="absolute inset-0 bg-primary/20 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-          </div>
-          <span className="text-xl font-bold font-display tracking-tight text-foreground">
-            ournext<span className="text-primary">ai</span>
-          </span>
+        <Link href="/" className="flex items-center cursor-pointer">
+          <img src={logoSrc} alt="ournextai logo" className="h-10 w-auto object-contain" />
         </Link>
 
         {/* Desktop Nav */}
