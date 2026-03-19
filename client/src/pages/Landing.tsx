@@ -699,7 +699,7 @@ export default function Landing() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center">
-              <img src={logoSrc} alt="ournextai logo" className="h-8 w-auto object-contain" />
+              <img src={logoSrc} alt="ournextai logo" className="h-16 w-auto object-contain" />
             </div>
             <div className="text-sm text-muted-foreground">© {new Date().getFullYear()} ournextai. All rights reserved.</div>
             <div className="flex gap-6">
