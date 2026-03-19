@@ -269,7 +269,7 @@ export default function Landing() {
                 variant="outline"
                 size="lg"
                 onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}
-                className="text-lg px-8 py-6 rounded-full border-gray-200 hover:bg-gray-50 text-foreground"
+                className="text-lg px-8 py-6 rounded-full bg-white border-gray-200 hover:bg-gray-50 text-foreground"
               >
                 Explore Services
               </Button>
